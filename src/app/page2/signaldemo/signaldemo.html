@@ -1,0 +1,25 @@
+<p>signaldemo works!</p>
+
+
+<div style="font-family: Arial; padding: 24px; max-width: 500px; margin: auto;">
+  <h2>🎬 Movie Search (Angular 17 + Signals)</h2>
+
+  <input
+    type="text"
+    placeholder="Search movie..."
+    (input)="updateSearch($event.target.value)"
+    style="padding: 8px; width: 100%; border-radius: 8px; border: 1px solid #ccc; margin-bottom: 12px;"
+  />
+
+  <p>Search Query: <strong>{{ search() }}</strong></p>
+
+  @if (filteredMovies().length > 0) {
+    <ul>
+      @for (movie of filteredMovies(); track movie) {
+        <li>{{ movie }}</li>
+      }
+    </ul>
+  } @else {
+    <p style="color: gray;">No movies found for "{{ search() }}"</p>
+  }
+</div>

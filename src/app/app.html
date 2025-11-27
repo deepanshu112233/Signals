@@ -1,0 +1,69 @@
+<h1>Signal demo</h1>
+<nav class>
+  <a routerLink="">Home</a> |
+  <a routerLink="page1">Page 1</a> | 
+  <a routerLink="page2">Page 2(Search)</a> | 
+  <a routerLink="page3">Page 3(Shop)</a> | 
+  <a routerLink="page4">Page 4</a> | 
+  <!-- <a routerLink="page5">Page 5</a> |  -->
+</nav>
+
+<router-outlet></router-outlet>
+
+
+<hr>
+<h1>User Dashboard</h1>
+
+<div class="user-list">
+  <h3>Users:</h3>
+  <ul>
+    @for (user of users(); track user.id) {
+      <li>
+        {{ user.name }} ({{ user.city }})
+        <button (click)="selectUser(user)">View Profile</button>
+      </li>
+    }
+  </ul>
+</div>
+
+<hr />
+
+@if (selectedUser() !== null) {
+  <app-user-card [user]="selectedUser"></app-user-card>
+} @else {
+  <p>Please select a user to view profile.</p>
+}
+
+<!-- 
+
+<h1>My-App</h1>
+
+<app-signaldemo></app-signaldemo>
+
+<hr>
+
+<router-outlet></router-outlet>
+
+<hr>
+<h1>User Dashboard</h1>
+
+<div class="user-list">
+  <h3>Users:</h3>
+  <ul>
+    @for (user of users(); track user.id) {
+      <li>
+        {{ user.name }} ({{ user.city }})
+        <button (click)="selectUser(user)">View Profile</button>
+      </li>
+    }
+  </ul>
+</div>
+
+<hr />
+
+@if (selectedUser() !== null) {
+  <app-user-card [user]="selectedUser"></app-user-card>
+} @else {
+  <p>Please select a user to view profile.</p>
+} -->
+

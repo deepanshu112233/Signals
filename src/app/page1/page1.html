@@ -1,0 +1,24 @@
+<p>page1 works!</p>
+<div>
+
+<h4>Using Normal count</h4>
+<div>
+  <p>Count: {{normalCnt}}</p>
+  <p>Double(manually done): {{normalCnt*2}}</p>
+  <button (click)="incrementNormal()">Increase</button>
+</div>
+
+<h4>Using Signal count</h4>
+<div>
+  <p>Signal Count: {{signalCnt()}}</p>
+  <p>Signal Double: {{doubleCount()}}</p>
+  <button (click)="incrementSignal()">Increase Signal</button>
+</div>
+
+<h3>Two way binding (signal example)</h3>
+<div>
+  <input [value]="username()" (input)="username.set($event.target.value)" />
+  <p>You typed: {{ username() }}</p>
+</div>
+</div>
+<hr/>

@@ -1,0 +1,14 @@
+<p>user-card works!</p>
+<div class="card">
+  <h2>User Profile</h2>
+
+  @if (user()) {
+    <p><b>Name:</b> {{ user()?.name }}</p>
+    <p><b>City:</b> {{ user()?.city }}</p>
+    <p><b>Status:</b> {{ userStatus() }}</p>
+
+    <button (click)="incrementView()">Viewed ({{ viewCount() }})</button>
+  } @else {
+    <p>No user selected.</p>
+  }
+</div>

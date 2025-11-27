@@ -1,0 +1,38 @@
+<div>
+  <h2>My Cart</h2>
+
+  @if (items().length > 0) {
+    <div class="cart-list">
+      @for (item of items(); track item.product.id) {
+        <div style="display:flex; gap:12px; align-items:center; padding:8px 0; border-bottom:1px dashed #eef2f7;">
+          <img src="{{ item.product.img || 'https://picsum.photos/seed/cart' + item.product.id + '/80/80' }}" alt="{{ item.product.name }}" style="width:64px; height:64px; object-fit:cover; border-radius:6px;">
+          <div style="flex:1;">
+            <div style="font-weight:600">{{ item.product.name }}</div>
+            <div style="color:#6b7280">₹{{ item.product.price }} × {{ item.qty }} = ₹{{ item.product.price * item.qty }}</div>
+          </div>
+
+          <div style="display:flex; gap:8px; align-items:center;">
+            <div class="qty">
+              <button class="btn ghost small" (click)="decrease(item.product.id)">-</button>
+              <div>{{ item.qty }}</div>
+              <button class="btn ghost small" (click)="increase(item.product.id)">+</button>
+            </div>
+            <button class="btn ghost small" (click)="remove(item.product.id)">Remove</button>
+          </div>
+        </div>
+      }
+    </div>
+
+    <div class="total-row">
+      <div>Total ({{ totalQty() }} items)</div>
+      <div>₹{{ total() }}</div>
+    </div>
+
+    <div style="margin-top:12px; display:flex; gap:8px;">
+      <button class="btn" (click)="clear()">Clear Cart</button>
+      <button class="btn ghost">Checkout</button>
+    </div>
+  } @else {
+    <p class="empty">Your cart is empty.</p>
+  }
+</div>

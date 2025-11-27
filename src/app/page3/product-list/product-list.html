@@ -1,0 +1,24 @@
+<div>
+  <h2>Products</h2>
+
+  @if (products.length > 0) {
+    <div>
+      @for (prod of products; track prod.id) {
+        <div class="product">
+          <img src="{{ prod.img || 'https://picsum.photos/seed/' + prod.id + '/200/200' }}" alt="{{ prod.name }}">
+          <div style="flex:1;">
+            <div style="font-weight:600">{{ prod.name }}</div>
+            <div style="color:#6b7280; font-size:13px">₹{{ prod.price }}</div>
+          </div>
+          <div>
+            <button class="btn small" (click)="addToCart(prod)">
+              Add
+            </button>
+          </div>
+        </div>
+      }
+    </div>
+  } @else {
+    <p class="empty">No products available.</p>
+  }
+</div>
